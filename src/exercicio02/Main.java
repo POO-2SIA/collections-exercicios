@@ -23,17 +23,45 @@ public class Main {
         EstruturaBD.add(a5);
 
         //Impressões dos dados
-        System.out.println("Alunos no curso de Banco de Dados: ");
+        /*  System.out.println("Alunos no curso de Banco de Dados: ");
         BD.forEach(aluno -> {
             System.out.println(aluno);
         });
+
         System.out.println();
+
         System.out.println("Alunos no curso de Estrutura de Banco de Dados: ");
         EstruturaBD.forEach(aluno -> {
             System.out.println(aluno);
         });
-        System.out.println();
-        System.out.println("Alunos nos dois cursos: ");
+        */
 
+        //Lista de todos os alunos matriculados
+        System.out.println("Alunos matriculados nas duas disciplinas");
+        Set<Aluno> uniao = new HashSet<>(BD);
+        uniao.addAll(EstruturaBD);
+        uniao.forEach(aluno -> {
+            System.out.println(aluno);
+        });
+
+        System.out.println();
+
+        //Listas dos alunos matriculados nas duas disciplinas
+        System.out.println("Alunos nos dois cursos: ");
+        Set<Aluno> alunosEmComum = new HashSet<>(BD);
+        alunosEmComum.retainAll(EstruturaBD);
+        alunosEmComum.forEach(aluno -> {
+            System.out.println(aluno);
+        });
+
+        System.out.println();
+
+        //Lista de Alunos somente do Banco de Dados
+        System.out.println("Alunos matriculados apenas em Banco de Dados: ");
+        Set<Aluno> apenasBD = new HashSet<>(BD);
+        apenasBD.removeAll(EstruturaBD);
+        apenasBD.forEach(aluno -> {
+            System.out.println(aluno);
+        });
     }
 }
